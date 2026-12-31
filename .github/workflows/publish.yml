@@ -15,7 +15,9 @@ jobs:
         with:
           ref: main
       - name: Fetch build
-        run: curl -fsSL -o index.html "${{ inputs.url }}"
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: curl -fsSL -H "Authorization: Bearer $TOKEN" -H "Accept: application/octet-stream" -o index.html "${{ inputs.url }}"
       - name: Commit and push
         run: |
           git config user.name "pally"
