@@ -13,7 +13,7 @@ jobs:
         with:
           ref: main
       - name: Fetch build
-        run: curl -fsSL -o index.html "https://github.com/addaekwabi/trending-radar/releases/download/v2/trending-radar-v2.html"
+        run: curl -fsSL -o index.html "https://github.com/addaekwabi/trending-radar/releases/download/v3/trending-radar-v3.html"
       - name: Commit and push
         run: |
           git config user.name "pally"
